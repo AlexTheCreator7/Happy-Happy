@@ -1,0 +1,233 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #fae1dd;
+    font-family: DM Serif Text, sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Canvas para corazones */
+#canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Botón de música */
+.boton-musica {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff66b2, #ff4081);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+.boton-musica:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(255, 64, 129, 0.6);
+}
+
+.boton-musica.muted {
+    background: linear-gradient(135deg, #999, #666);
+}
+
+/* Asegurar que el contenido esté sobre el canvas */
+h1, .psorpresa, .contenedor, .botones {
+    position: relative;
+    z-index: 10;
+}
+
+.contenedor {
+    position: relative;
+    margin-top: 60px;
+}
+
+.superior {
+    position: absolute;
+    border-left: 250px solid transparent;
+    border-right: 250px solid transparent;
+    border-top: 160px solid #f08080;
+    border-bottom: 160px solid transparent;
+
+    transition: transform .75s;
+    transform-origin: top;
+}
+
+.mensaje {
+    position: absolute;
+    padding: 2rem;
+    line-height: 1.6rem;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: 'Brush Script MT', cursive;
+    font-size: 20px;
+    background: #eae2b7;
+    width: 500px;
+    height: 380px;
+    z-index: -1;
+    transition: transform 0.75s ease-in-out;
+    overflow-y: auto;
+}
+
+.mensaje:before {
+    content: "";
+    border-style: dotted;
+    position: absolute;
+    top: 15px;
+    left: 15px; 
+    right: 15px; 
+    bottom: 70px; 
+}
+
+.mensaje p{
+    position: relative;
+    top: -10px;
+    font-size: 1.2rem;
+}
+
+.carta {
+    border-left: 250px solid #f8ad9d;
+    border-right: 250px solid #f4978e;
+    border-top: 160px solid transparent;
+    border-bottom: 220px solid #f8ad9d;
+}
+
+.bx {
+    position: absolute;
+    color: #f6406a;
+    top: 125px;
+    right: 218px;
+    font-size: 60px;
+    animation: palpitar 0.6s linear infinite;
+}
+
+.psorpresa {
+    margin-top: -10px;
+}
+
+.botones {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.boton {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #ff66b2, #ff4081);
+    background-size: 200% 200%;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.boton:hover {
+    background-position: 100% 100%;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.abrir-superior {
+    transform: rotateX(180deg);
+}
+
+.abrir-mensaje {
+    transform: translateY(-200px);
+}
+
+.bx-rotada {
+    color: #f6406a;
+    animation: none; 
+}
+
+  
+@keyframes palpitar {
+    0% {
+      transform: scale(1.07);
+    }
+    80% {
+      transform: scale(1.0);
+    }
+    100% {
+      transform: scale(1.08);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .superior {
+        border-left: 160px solid transparent;
+        border-right: 160px solid transparent;
+        border-top: 110px solid #f08080;
+        border-bottom: 110px solid transparent;
+    }
+
+    .mensaje {
+        width: 320px;
+        height: 280px;
+        font-size: 18px;
+        padding: 1.5rem;
+        line-height: 1.4rem;
+    }
+
+    .mensaje:before {
+        content: "";
+        border-style: dotted;
+        position: absolute;
+        top: 12px;
+        left: 12px; 
+        right: 12px; 
+        bottom: 55px; 
+    }
+    
+    .mensaje p{
+        position: relative;
+        top: -15px;
+        font-size: 1rem;
+    }
+
+    .carta {
+        border-left: 160px solid #f8ad9d;
+        border-right: 160px solid #f4978e;
+        border-top: 110px solid transparent;
+        border-bottom: 170px solid #f8ad9d;
+    }
+
+    .bx {
+        top: 85px;
+        right: 135px;
+        font-size: 45px;
+    }
+
+    .boton-musica {
+        width: 45px;
+        height: 45px;
+        font-size: 20px;
+        top: 15px;
+        right: 15px;
+    }
+}
